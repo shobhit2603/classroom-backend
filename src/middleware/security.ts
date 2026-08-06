@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import aj from "../config/arcjet";
+import getArcjet from "../config/arcjet";
 import { ArcjetNodeRequest, slidingWindow } from "@arcjet/node";
 
 const securityMiddleware = async (
@@ -24,7 +24,7 @@ const securityMiddleware = async (
       case "student":
         limit = 10;
         message =
-          "Student request limit exceeded (10 per minute). Please wait.";
+          "Teacher or Student request limit exceeded (10 per minute). Please wait.";
         break;
       default:
         limit = 5;
@@ -33,7 +33,7 @@ const securityMiddleware = async (
         break;
     }
 
-    const client = aj.withRule(
+    const client = getArcjet().withRule(
       slidingWindow({
         mode: "LIVE",
         interval: "1m",
