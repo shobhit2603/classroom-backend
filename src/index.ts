@@ -9,8 +9,11 @@ import { auth } from "./lib/auth";
 const app = express();
 const PORT = 8000;
 
-if (!process.env.FRONTEND_URL) {
-  throw new Error("FRONTEND_URL is not defined in the environment");
+const requiredEnvVars = ["FRONTEND_URL", "BETTER_AUTH_URL", "BETTER_AUTH_SECRET"];
+for (const envVar of requiredEnvVars) {
+  if (!process.env[envVar]) {
+    throw new Error(`${envVar} is not defined in the environment`);
+  }
 }
 
 app.use(
