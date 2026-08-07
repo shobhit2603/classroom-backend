@@ -1,15 +1,25 @@
+import AgentAPI from "apminsight";
+AgentAPI.config();
+
 import "dotenv/config";
+
 import cors from "cors";
 import express from "express";
+
 import subjectsRouter from "./routes/subjects";
 import securityMiddleware from "./middleware/security";
+
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
 
 const app = express();
 const PORT = 8000;
 
-const requiredEnvVars = ["FRONTEND_URL", "BETTER_AUTH_URL", "BETTER_AUTH_SECRET"];
+const requiredEnvVars = [
+  "FRONTEND_URL",
+  "BETTER_AUTH_URL",
+  "BETTER_AUTH_SECRET",
+];
 for (const envVar of requiredEnvVars) {
   if (!process.env[envVar]) {
     throw new Error(`${envVar} is not defined in the environment`);
@@ -24,7 +34,7 @@ app.use(
   }),
 );
 
-app.all('/api/auth/*splat', toNodeHandler(auth));
+app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 
